@@ -1,0 +1,24 @@
+[package]
+name = "wrpc_server"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = { workspace = true }
+kaspa-addresses = { workspace = true }
+kaspa-rpc-core = { workspace = true }
+kaspa-rpc-service = { workspace = true }
+kaspa-core = { workspace = true }
+kaspa-wrpc-client = { workspace = true }
+kaspa-wrpc-server = { workspace = true }
+kaspa-notify = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+workflow-rpc = { workspace = true }
+workflow-websocket = { workspace = true }
+async-trait = { workspace = true }
+async-channel = "2.3.1"
+kaspa-rpc-macros = { workspace = true }
+workflow-serializer = { workspace = true }
+workflow-log = { workspace = true }
