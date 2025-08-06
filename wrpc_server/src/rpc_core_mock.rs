@@ -12,6 +12,7 @@ use kaspa_notify::{
 use kaspa_rpc_core::api::connection::DynRpcConnection;
 use kaspa_rpc_core::*;
 use kaspa_wrpc_client::prelude::{ChannelConnection, NetworkId, NetworkType, RpcApi};
+use tracing::info;
 
 pub(super) type RpcCoreNotifier = Notifier<Notification, ChannelConnection>;
 
@@ -254,7 +255,27 @@ impl RpcApi for RpcCoreMock {
         _connection: Option<&DynRpcConnection>,
         _request: GetBlockRequest,
     ) -> RpcResult<GetBlockResponse> {
-        Err(RpcError::NotImplemented)
+        Ok(GetBlockResponse {
+            block: RpcBlock {
+                header: RpcHeader {
+                    accepted_id_merkle_root: RpcHash::default(),
+                    bits: 0,
+                    blue_score: 0,
+                    blue_work: RpcBlueWorkType::default(),
+                    daa_score: 0,
+                    hash_merkle_root: RpcHash::default(),
+                    nonce: 0,
+                    parents_by_level: vec![vec![RpcHash::default()]],
+                    pruning_point: RpcHash::default(),
+                    timestamp: 0,
+                    version: 0,
+                    utxo_commitment: RpcHash::default(),
+                    hash: RpcHash::default(),
+                },
+                transactions: vec![],
+                verbose_data: None,
+            },
+        })
     }
 
     async fn get_subnetwork_call(
@@ -448,21 +469,28 @@ impl RpcApi for RpcCoreMock {
     // Notification API
 
     fn register_new_listener(&self, connection: ChannelConnection) -> ListenerId {
+        info!("register listener");
         self.core_notifier
             .register_new_listener(connection, ListenerLifespan::Dynamic)
     }
 
     async fn unregister_listener(&self, id: ListenerId) -> RpcResult<()> {
+        info!("unregister_listener");
+
         self.core_notifier.unregister_listener(id)?;
         Ok(())
     }
 
     async fn start_notify(&self, id: ListenerId, scope: Scope) -> RpcResult<()> {
+        info!("start_notify");
+
         self.core_notifier.try_start_notify(id, scope)?;
         Ok(())
     }
 
     async fn stop_notify(&self, id: ListenerId, scope: Scope) -> RpcResult<()> {
+        info!("stop_notify");
+
         self.core_notifier.try_stop_notify(id, scope)?;
         Ok(())
     }

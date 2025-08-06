@@ -25,7 +25,7 @@ use std::{
         atomic::{AtomicU64, Ordering},
     },
 };
-use tracing::{debug, error};
+use tracing::{debug, error, info};
 use workflow_rpc::server::prelude::*;
 
 use crate::rpc_core_mock::RpcCoreMock;
@@ -188,6 +188,7 @@ impl Server {
     }
 
     pub async fn start_notify(&self, connection: &Connection, scope: Scope) -> RpcResult<()> {
+        info!("start_notify");
         let listener_id = if let Some(listener_id) = connection.listener_id() {
             listener_id
         } else {
@@ -218,6 +219,8 @@ impl Server {
     }
 
     pub async fn stop_notify(&self, connection: &Connection, scope: Scope) -> RpcResult<()> {
+        info!("stop_notify");
+
         if let Some(listener_id) = connection.listener_id() {
             debug!("notification unsubscribe[0x{listener_id:x}] {scope:?}");
             if let Some(rpc_core) = &self.inner.rpc_core {
